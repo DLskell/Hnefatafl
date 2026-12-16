@@ -80,7 +80,7 @@ Application Android (Java) reprenant le jeu de plateau viking **Hnefatafl**, dan
 - Capture du roi (voir 2.6).
 - **Encerclement** : les attaquants entourent le roi et tous les défenseurs restants d'un anneau continu, les empêchant d'atteindre jamais le bord.
 **Fins particulières :**
-- **Répétitions perpétuelles interdites** : toute répétition perpétuelle de position fait perdre les **défenseurs** (« Blancs »).
+- **Répétitions perpétuelles interdites** : toute répétition perpétuelle de position fait perdre les **défenseurs** (« Noirs »).
 - Un joueur qui **ne peut pas jouer de coup légal** perd la partie.
 - **Match nul** si la partie ne peut objectivement plus se terminer (trop peu de pièces des deux côtés pour espérer capturer, encercler ou s'échapper).
 ---
