@@ -123,6 +123,7 @@ public class BG_Board {
                 if (img != null) g2.drawImage(img, cellX(c), cellY(r), CELL, CELL, null);
             }
         }
+        System.out.println(new Board().getuC());
     }
 
     private void drawStatus(Graphics2D g2) {
