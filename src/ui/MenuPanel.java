@@ -14,6 +14,8 @@ public class MenuPanel extends JPanel {
         GridBagConstraints c = new GridBagConstraints();
         c.gridx = 0;
         c.fill = GridBagConstraints.HORIZONTAL;
+
+        //JLabel titre = new JLabel("HNEFATAFL", SwingConstants.CENTER);
         Image img = new ImageIcon("resources/ragnarok.png").getImage()
                 .getScaledInstance(600, -1, Image.SCALE_SMOOTH);
         JLabel titre = new JLabel(new ImageIcon(img), SwingConstants.CENTER);

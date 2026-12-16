@@ -2,17 +2,18 @@ package ai;
 
 import board.Board;
 
-
 public final class Evaluator {
 
+
     public static final int MATE = 1_000_000;
+
 
     public static final int W_DEF    = 0;  
     public static final int W_ATT    = 1;  
     public static final int W_KDIST  = 2;  
     public static final int W_KMOB   = 3;  
     public static final int W_THREAT = 4;  
-    public static final int W_KADJ   = 5; 
+    public static final int W_KADJ   = 5;  
     public static final int W_GUARD  = 6;  
     public static final int W_EDGE   = 7;  
     public static final int NB_WEIGHTS = 8;
@@ -22,10 +23,8 @@ public final class Evaluator {
         "menace_coin", "attaquants_autour_roi", "garde_des_coins", "roi_au_bord"
     };
 
-    
     public static final int[] DEFAULT = { 3000, 43659, 11, 269, 1961, 639, 615, 277 };
 
-    
     public static final int[] HAND_WRITTEN = { 3000, 1000, 120, 60, 4000, 600, 250, 300 };
 
     private static final boolean[] GUARD = new boolean[Board.SIZE * Board.SIZE];
@@ -52,7 +51,6 @@ public final class Evaluator {
 
     public int[] weights() { return w.clone(); }
 
-    
     public int evaluate(Board b, int ply) {
         final int S = Board.SIZE;
         int att = 0, def = 0, guard = 0;

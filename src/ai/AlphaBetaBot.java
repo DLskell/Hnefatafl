@@ -3,12 +3,13 @@ package ai;
 import board.Board;
 
 
+
 public final class AlphaBetaBot implements Bot {
 
     private static final int INF = 10_000_000;
     private static final int MATE_BOUND = Evaluator.MATE - 1000;   
     private static final int MAX_DEPTH = 60;
-    
+
     private static final int BACKTRACK_PENALTY = 1500;
 
     private static final int SQUARES = Board.SIZE * Board.SIZE;
@@ -18,7 +19,7 @@ public final class AlphaBetaBot implements Bot {
     private final Evaluator eval;
     private final long timeMs;
     private final int fixedDepth;     
-    
+
     private final int ttMask;
     private final long[] ttKeys;
     private final long[] ttData;
@@ -29,6 +30,7 @@ public final class AlphaBetaBot implements Bot {
     private final int[][] history    = new int[SQUARES][SQUARES];
     private final int[] rootMoves    = new int[Board.MAX_MOVES];
 
+    // état de la recherche en cours
     private Board b;
     private long deadline;
     private boolean timed;
@@ -43,7 +45,6 @@ public final class AlphaBetaBot implements Bot {
         this(new Evaluator(), timeMs, 0, 20);
     }
 
-   
     public static AlphaBetaBot timed(long timeMs, int[] weights, int ttBits) {
         return new AlphaBetaBot(new Evaluator(weights), timeMs, 0, ttBits);
     }
@@ -96,7 +97,7 @@ public final class AlphaBetaBot implements Bot {
             if (rootBest != 0) best = rootBest;
             lastDepth = depth;
             lastScore = score;
-            if (Math.abs(score) >= MATE_BOUND) break;     
+            if (Math.abs(score) >= MATE_BOUND) break;
             if (timed && System.nanoTime() - t0 > timeMs * 500_000L) break;
         }
 
@@ -149,12 +150,13 @@ public final class AlphaBetaBot implements Bot {
             int score;
             Board.Result res = b.getResult();
             if (res != Board.Result.ONGOING) {
+                // partie finie par ce coup : victoire pour celui qui vient de jouer, ou défaite
                 boolean attackersWin = res == Board.Result.ATTACKERS_WIN;
                 score = (attackersWin == moverIsAttacker) ? Evaluator.MATE - ply - 1
                                                           : -(Evaluator.MATE - ply - 1);
             } else {
                 score = -search(depth - 1, -(beta + penalty), -(alpha + penalty), ply + 1);
-                if (Math.abs(score) < MATE_BOUND) score -= penalty;   
+                if (Math.abs(score) < MATE_BOUND) score -= penalty;   // jamais sur une victoire ou une défaite
             }
             b.unmake();
             if (stop) return 0;
@@ -165,7 +167,7 @@ public final class AlphaBetaBot implements Bot {
                 if (ply == 0) rootBest = m;
                 if (score > alpha) {
                     alpha = score;
-                    if (alpha >= beta) {                
+                    if (alpha >= beta) {                 // coupure : l'adversaire n'autorisera jamais cette position
                         if (m != killers[ply][0]) { killers[ply][1] = killers[ply][0]; killers[ply][0] = m; }
                         int h = history[m & 0xFF][(m >> 8) & 0xFF] + depth * depth;
                         history[m & 0xFF][(m >> 8) & 0xFF] = Math.min(h, 500_000);
@@ -192,14 +194,13 @@ public final class AlphaBetaBot implements Bot {
         return false;
     }
 
- 
     private int orderScore(int m, int ttMove, int ply) {
         if (m == ttMove) return 1 << 30;
         int from = m & 0xFF, to = (m >> 8) & 0xFF;
         char piece = b.get(from / Board.SIZE, from % Board.SIZE);
         if (piece == Board.KING) {
             if (Board.isCorner(to / Board.SIZE, to % Board.SIZE)) return 1 << 29;   
-            return history[from][to] + 2000;                                        
+            return history[from][to] + 2000;                                       
         }
         int s = history[from][to];
         if (m == killers[ply][0]) s += 1 << 20;
