@@ -26,8 +26,8 @@ public class MenuPanel extends JPanel {
 
         c.insets = new Insets(10, 0, 10, 0);
         add(bouton("Jouer", () -> window.showScreen("choix")), c);
-        add(bouton("Tutoriel", () -> window.showScreen("tuto")), c);
-        add(bouton("Règles", () -> window.showScreen("regles")), c);
+        //add(bouton("Tutoriel", () -> window.showScreen("tuto")), c);
+        //add(bouton("Règles", () -> window.showScreen("regles")), c);
         add(bouton("Quitter", () -> System.exit(0)), c);
     }
 
