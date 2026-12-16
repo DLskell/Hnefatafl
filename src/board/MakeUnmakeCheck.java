@@ -9,6 +9,7 @@ import java.util.Set;
 
 public class MakeUnmakeCheck {
 
+
     static String snapshot(Board b) {
         StringBuilder sb = new StringBuilder();
         for (int r = 0; r < Board.SIZE; r++)
@@ -33,7 +34,6 @@ public class MakeUnmakeCheck {
         System.out.println("TOUS LES TESTS OK");
     }
 
-    
     static void randomGames() {
         Random rnd = new Random(42);
         int[] moves = new int[Board.MAX_MOVES];
@@ -63,6 +63,7 @@ public class MakeUnmakeCheck {
 
                 before.add(snapshot(b));
 
+
                 int m = moves[rnd.nextInt(n)];
                 Board copy = b.copy();
                 if (!snapshot(copy).equals(snapshot(b))) fail("copy() différente de l'original");
@@ -75,6 +76,7 @@ public class MakeUnmakeCheck {
                 totalPositions++;
             }
 
+
             for (int i = played - 1; i >= 0; i--) {
                 b.unmake();
                 if (!snapshot(b).equals(before.get(i)))
@@ -86,14 +88,15 @@ public class MakeUnmakeCheck {
                 + "maximum de coups dans une position = " + maxMoves);
     }
 
+
     static void repetitionRule() {
         Board b = new Board();
+        
         int[][] cycle = {
             {3, 0, 2, 0},    
             {3, 5, 2, 5},    
             {2, 0, 3, 0},    
-            {2, 5, 3, 5},    
-        };
+            {2, 5, 3, 5},            };
         long start = b.getHash();
         for (int i = 0; i < 4; i++)
             if (!b.move(cycle[i][0], cycle[i][1], cycle[i][2], cycle[i][3])) fail("coup du cycle refusé");
@@ -106,6 +109,7 @@ public class MakeUnmakeCheck {
         if (b.getResult() != Board.Result.ATTACKERS_WIN) fail("la 3e répétition doit faire perdre les défenseurs");
         System.out.println("OK  répétition : 3e fois = victoire des attaquants");
 
+        // même chose avec make/unmake : l'historique doit se défaire proprement
         Board c = new Board();
         int[] moves = new int[Board.MAX_MOVES];
         for (int i = 0; i < 8; i++) c.make(Board.encode(cycle[i % 4][0], cycle[i % 4][1], cycle[i % 4][2], cycle[i % 4][3]));
