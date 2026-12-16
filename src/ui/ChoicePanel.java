@@ -6,7 +6,7 @@ import main.Main;
 
 public class ChoicePanel extends JPanel{
 
-    private final Image fond = new ImageIcon("resources/background1.jpg").getImage();
+    private final Image fond = new ImageIcon("resources/fond.png").getImage();
 
     public ChoicePanel(Main window) {
         setLayout(new GridBagLayout());

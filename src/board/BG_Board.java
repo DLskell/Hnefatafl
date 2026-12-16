@@ -21,7 +21,7 @@ public class BG_Board {
     static final int GRID_OFFSET = 74;
     static final int BOARD_X = 472, BOARD_Y = 40;
 
-    private final Image bgimage      = load("background1.jpg");
+    private final Image bgimage      = load("fond.png");
     private final Image boardImage   = load("pixil-frame-0.png");
     private final Image attackerImg  = load("jeton_blanc.png");
     private final Image defenderImg  = load("jeton-noir.png");
